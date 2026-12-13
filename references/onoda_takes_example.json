@@ -1,0 +1,349 @@
+{
+ "voice": "vo_brian.mp3",
+ "fix_words": {
+  "Hiru": "Hiroo"
+ },
+ "characters": {
+  "onoda": "Hiroo Onoda, a lean Japanese army officer of about 23: short black hair, sharp cheekbones, determined narrow eyes, khaki field cap with a cloth neck flap, khaki tunic with pockets, khaki trousers wrapped in puttees, ankle boots, carrying an old bolt-action rifle with a leather sling.",
+  "onoda_old": "the same Hiroo Onoda thirty years older, about 52: gaunt hollow cheeks, short grey stubble, deep lines on his face, the same khaki field cap with a neck flap now faded and patched, a faded patched khaki tunic and trousers, worn puttees, carrying the same old bolt-action rifle, clean and oiled.",
+  "traveller": "a young Japanese traveller of about 24 in 1974: shaggy black hair, long sideburns, friendly round face, faded red t-shirt, blue jeans, sneakers, a big orange hiking backpack with a rolled sleeping mat.",
+  "commander": "a Japanese man of about 60: short grey hair combed back, round glasses, a calm stern face, plain dark grey suit, white shirt, dark tie, carrying a folded paper."
+ },
+ "takes": [
+  {
+   "name": "A",
+   "t0": 0.0,
+   "t1": 4.3,
+   "chars": [
+    "onoda"
+   ],
+   "pins": [
+    [
+     0.15,
+     "ENV ZELVA",
+     "Very low angle at ground level inside a hidden jungle camp at dusk: an old army field radio on a wooden crate fills the right foreground, sharp; behind it, out of focus, three soldiers kneel listening, golden light shafts through giant leaves.",
+     1
+    ],
+    [
+     1.2,
+     "ENV ZELVA LENS",
+     "Extreme close-up insert: a soldier's rose-pink hand turning the big dial of the old field radio, the speaker grille glowing, everything behind blurred.",
+     1
+    ],
+    [
+     2.3,
+     "ENV ZELVA",
+     "Over the radio from behind, the soldiers bowing their heads in silence, caps in hand, dusk light.",
+     1
+    ],
+    [
+     2.75,
+     "CHAR ZELVA",
+     "Medium close-up through huge out-of-focus leaves in the foreground: <onoda> alone at the edge of the camp, staring hard, rifle strap on his shoulder, orange dusk light on one side of his face.",
+     2
+    ],
+    [
+     3.5,
+     "CHAR ZELVA LENS",
+     "Closer: <onoda>'s face between the leaves, jaw set, eyes narrowing.",
+     2
+    ],
+    [
+     4.2,
+     "CHAR ZELVA LENS",
+     "Extreme close-up of <onoda>'s narrowed eyes filling the frame, defiant.",
+     2
+    ]
+   ],
+   "move": "[Shot 1] <Picture 1>: the camera glides forward low along the ground toward the radio, reaching the insert <Picture 2> at 00:01.20 as a hand turns the dial, then rises over the radio to the bowing soldiers, <Picture 3> at 00:02.30. [Shot 2] At 00:02.60 a hard cut to <Picture 4>: the camera pushes straight in through the leaves toward <Subject 1>, <Picture 5> at 00:03.50, all the way into his eyes, <Picture 6> at 00:04.20.",
+   "in": "cut",
+   "dir": 1
+  },
+  {
+   "name": "C",
+   "t0": 4.3,
+   "t1": 7.2,
+   "chars": [
+    "onoda"
+   ],
+   "pins": [
+    [
+     4.4,
+     "CHAR ENV ZELVA",
+     "Top-down overhead shot looking straight down through the jungle canopy at <onoda> crouched under giant leaves with his rifle, tiny in the frame, deep green and gold light.",
+     1
+    ],
+    [
+     5.3,
+     "CHAR ENV ZELVA",
+     "High three-quarter angle, the camera lower now: <onoda> crouched, rifle ready, scanning, vines around him.",
+     1
+    ],
+    [
+     6.2,
+     "CHAR ENV ZELVA",
+     "Low angle behind <onoda>'s shoulder: his rifle barrel and shoulder huge and blurred in the foreground, the dark jungle ahead.",
+     1
+    ],
+    [
+     7.0,
+     "CHAR ENV ZELVA",
+     "Over his shoulder, he creeps forward and the camera follows close behind into the jungle, a shaft of light ahead.",
+     1
+    ]
+   ],
+   "move": "One continuous spiralling crane: from straight overhead <Picture 1> the camera descends and orbits round <Subject 1>, <Picture 2> at 00:00.90, sweeping down behind his shoulder, <Picture 3> at 00:01.80, then follows him as he creeps forward, <Picture 4> at 00:02.60.",
+   "in": "whip",
+   "dir": 1
+  },
+  {
+   "name": "D",
+   "t0": 7.2,
+   "t1": 11.1,
+   "chars": [
+    "onoda"
+   ],
+   "pins": [
+    [
+     7.3,
+     "ENV ZELVA",
+     "Extreme low angle from the jungle floor straight up through a hole in the canopy: a small old propeller plane roars across the blue sky, a cloud of white paper leaflets bursting out behind it.",
+     1
+    ],
+    [
+     8.1,
+     "ENV ZELVA",
+     "Hundreds of white leaflets spiral down between the tree trunks toward the camera, sunbeams.",
+     1
+    ],
+    [
+     8.7,
+     "CHAR ZELVA LENS",
+     "Extreme close-up insert on the muddy jungle floor: a leaflet with lines of printed characters lands; <onoda>'s rose-pink hand snatches it into frame.",
+     2
+    ],
+    [
+     9.5,
+     "CHAR ZELVA LENS",
+     "Extreme close-up insert: <onoda> holds the crumpled paper leaflet in his rose-pink hand, lines of printed characters on it, the jungle blurred behind.",
+     2
+    ],
+    [
+     10.1,
+     "CHAR ZELVA",
+     "Low angle looking up at <onoda> against the canopy and sky, sneering, crushing the leaflet in his fist.",
+     3
+    ],
+    [
+     10.9,
+     "CHAR ZELVA LENS",
+     "Closer low angle: <onoda> throws the crushed leaflet down toward the camera, contemptuous.",
+     3
+    ]
+   ],
+   "move": "[Shot 1] <Picture 1>: the camera tilts down fast from the plane, following the leaflets down between the trees, <Picture 2> at 00:00.90. [Shot 2] At 00:01.40 cut to the insert <Picture 3> at 00:01.50; he snatches the leaflet and the camera pushes in, <Picture 4> at 00:02.30. [Shot 3] At 00:02.80 cut to the low angle <Picture 5>: he crushes it, then throws it at the lens, <Picture 6> at 00:03.70.",
+   "in": "whip",
+   "dir": -1
+  },
+  {
+   "name": "G",
+   "t0": 11.1,
+   "t1": 14.5,
+   "chars": [
+    "onoda",
+    "onoda_old"
+   ],
+   "pins": [
+    [
+     11.2,
+     "CHAR ENV ZELVA",
+     "High angle at night, rain: young <onoda> sits by a tiny campfire under a leaf shelter cleaning his rifle, the jungle deep navy around the orange fire.",
+     1
+    ],
+    [
+     12.1,
+     "CHAR ENV ZELVA",
+     "The camera has orbited a quarter round him; the same pose, but he is now <onoda_old>, older and thinner, rain still falling, fire glowing.",
+     1
+    ],
+    [
+     13.2,
+     "CHAR ZELVA LENS",
+     "Lower and closer, still orbiting: <onoda_old> working the rifle bolt with an oily rag, firelight on his weathered face.",
+     1
+    ],
+    [
+     14.3,
+     "CHAR ZELVA LENS",
+     "Extreme close-up of the rose-pink hands of <onoda_old> sliding the clean rifle bolt, the khaki sleeves of his patched uniform, his gaunt stubbled face out of focus above, firelight.",
+     1
+    ]
+   ],
+   "move": "One continuous orbit around the campfire while years pass: rain falls, the fire flickers, and without any cut he ages from <Subject 1> into <Subject 2>, <Picture 1> to <Picture 2> at 00:01.00, the camera circling lower and closer, <Picture 3> at 00:02.10, ending on the extreme close-up of his hands, <Picture 4> at 00:03.20.",
+   "in": "whip",
+   "dir": 1
+  },
+  {
+   "name": "H",
+   "t0": 14.5,
+   "t1": 19.1,
+   "chars": [
+    "traveller",
+    "onoda_old"
+   ],
+   "pins": [
+    [
+     14.6,
+     "CHAR ENV ZELVA",
+     "Bright day, 1974: <traveller> with his big orange backpack walks toward the camera along a narrow jungle path, sun shafts, ferns blurred in the foreground.",
+     1
+    ],
+    [
+     15.6,
+     "CHAR ENV ZELVA",
+     "The camera still gliding backward ahead of him: <traveller> walking, looking around curiously.",
+     1
+    ],
+    [
+     16.6,
+     "CHAR ZELVA",
+     "<traveller> stops dead, eyes wide, looking past the camera, startled.",
+     1
+    ],
+    [
+     17.1,
+     "CHAR ENV ZELVA",
+     "Over the shoulder of <traveller>, his orange backpack huge and blurred in the foreground: <onoda_old> steps out of the ferns aiming his rifle straight at him.",
+     2
+    ],
+    [
+     17.9,
+     "CHAR ZELVA",
+     "Closer over the shoulder: <onoda_old> aiming, fierce, ragged uniform.",
+     2
+    ],
+    [
+     18.8,
+     "CHAR ZELVA LENS",
+     "Extreme close-up of <onoda_old>'s face: he shakes his head firmly, no.",
+     2
+    ]
+   ],
+   "move": "[Shot 1] <Picture 1>: the camera dollies backward at walking speed ahead of <Subject 1>, <Picture 2> at 00:01.10; he stops, startled, <Picture 3> at 00:02.10. [Shot 2] At 00:02.40 cut to the over-the-shoulder <Picture 4>: <Subject 2> steps out aiming; the camera pushes past the backpack toward him, <Picture 5> at 00:03.40, into his face as he shakes his head, <Picture 6> at 00:04.30.",
+   "in": "whip",
+   "dir": -1
+  },
+  {
+   "name": "J",
+   "t0": 19.1,
+   "t1": 23.3,
+   "chars": [
+    "commander"
+   ],
+   "pins": [
+    [
+     19.2,
+     "CHAR ZELVA LENS",
+     "Extreme close-up of <commander>'s eyes behind round glasses, stern, reflections of clouds in the lenses.",
+     1
+    ],
+    [
+     20.3,
+     "CHAR ZELVA",
+     "The camera has pulled back: <commander> sits in the cabin of a small propeller plane, looking out of the window at a green island below.",
+     1
+    ],
+    [
+     21.8,
+     "ENV ZELVA",
+     "Very low angle at the edge of a dirt jungle airstrip: the small propeller plane touches down, its wheel rushing past huge in the foreground, a cloud of orange dust.",
+     2
+    ],
+    [
+     22.8,
+     "CHAR ZELVA",
+     "Low angle: the plane door opens and <commander> steps down onto the dusty strip, the jungle behind.",
+     2
+    ]
+   ],
+   "move": "[Shot 1] <Picture 1>: the camera pulls back fast from his eyes to reveal the plane cabin, <Picture 2> at 00:01.10. [Shot 2] At 00:02.50 cut to <Picture 3>: the plane lands, wheel and dust rushing past the low camera, which then swings up to the door as <Subject 1> steps down, <Picture 4> at 00:03.70.",
+   "in": "whip",
+   "dir": 1
+  },
+  {
+   "name": "L",
+   "t0": 23.3,
+   "t1": 25.9,
+   "chars": [
+    "commander",
+    "onoda_old"
+   ],
+   "pins": [
+    [
+     23.4,
+     "CHAR ZELVA LENS",
+     "Extreme close-up insert: <commander>'s hands unfolding an official paper, the jungle clearing blurred behind.",
+     1
+    ],
+    [
+     24.3,
+     "CHAR ENV ZELVA",
+     "Over <commander>'s shoulder, the paper sharp in the foreground: <onoda_old> stands rigidly at attention facing him in the jungle clearing, rifle at his side, golden evening light.",
+     1
+    ],
+    [
+     25.4,
+     "CHAR ZELVA",
+     "Closer on <onoda_old> at attention past the edge of the paper, listening, his face starting to tremble.",
+     1
+    ]
+   ],
+   "move": "One continuous move: from the insert of the paper <Picture 1>, the camera rises over <Subject 1>'s shoulder, <Picture 2> at 00:01.00, and pushes slowly toward <Subject 2> as the order is read, <Picture 3> at 00:02.10.",
+   "in": "cut",
+   "dir": 1
+  },
+  {
+   "name": "M",
+   "t0": 25.9,
+   "t1": 29.2,
+   "chars": [
+    "onoda_old"
+   ],
+   "pins": [
+    [
+     26.0,
+     "CHAR ZELVA LENS",
+     "Extreme close-up of <onoda_old>'s eyes welling with tears, golden light.",
+     1
+    ],
+    [
+     27.0,
+     "CHAR ZELVA LENS",
+     "Extreme close-up of <onoda_old>: a tear runs down his gaunt stubbled cheek under the faded khaki field cap; he closes his eyes. Golden light.",
+     1
+    ],
+    [
+     27.5,
+     "CHAR ENV ZELVA",
+     "Very low angle at ground level: the rifle being lowered into the foreground onto the dirt, sharp; <onoda_old> above, kneeling slowly, out of focus.",
+     2
+    ],
+    [
+     28.3,
+     "CHAR ENV ZELVA",
+     "The rifle lies in the dirt; the camera rising past <onoda_old> kneeling with his head bowed.",
+     2
+    ],
+    [
+     29.1,
+     "CHAR ENV ZELVA",
+     "Top-down overhead high above the clearing: the old soldier small, kneeling beside his rifle, the commander standing near, the jungle all around, golden evening light.",
+     2
+    ]
+   ],
+   "move": "[Shot 1] <Picture 1>: the camera pushes in slowly on his eyes, a tear falls, <Picture 2> at 00:01.10. [Shot 2] At 00:01.40 cut low to the ground <Picture 3>: he lowers the rifle into the foreground and kneels; the camera cranes up past him, <Picture 4> at 00:02.40, rising high overhead, <Picture 5> at 00:03.20.",
+   "in": "whip",
+   "dir": -1
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+characters:
+  lustig: "Victor Lustig, a slick con man of about 35 in 1925: slicked-back black hair parted in the middle, thin pencil moustache, long narrow face with a sly half-smile, heavy-lidded clever eyes, charcoal grey pinstripe three-piece suit, white wing-collar shirt, burgundy silk tie, grey fedora with a black band, black leather gloves, a silver pocket-watch chain on the waistcoat."
+
+images:
+  p01_tower:      {kind: plate, blocks: "ENV ZELVA", prompt: "Extreme low angle from the wet cobblestones of a Paris street looking straight up at the Eiffel Tower in light drizzle at dusk; the iron lattice is rusty brown and towers over the frame, Paris rooftops at the bottom edge, golden-orange sunset wash, deep dark foreground."}
+  fg_lamp:        {kind: fg, prompt: "an ornate black cast-iron Paris street-lamp post with a glowing glass lantern at the top, seen very close, tall and thin, vertical."}
+  p02_street:     {kind: plate, blocks: "ENV ZELVA", prompt: "Low angle down a narrow Paris street in 1925 at dusk: café awnings, wet cobblestones shining, the Eiffel Tower small in the far distance at the end of the street, golden-orange sunset wash, dark shadowed buildings on both sides."}
+  c02_lustig_smirk: {kind: cutout, prompt: "<lustig> from the waist up, seen from a low angle, one gloved hand touching the brim of his fedora, a sly knowing smirk straight at the viewer."}
+  c02_lustig_tip: {kind: cutout, prompt: "<lustig> from the waist up, seen from a low angle, lifting his fedora off his head in a mocking little bow, grinning wide with sly half-closed eyes."}
+  c03_lustig_walk: {kind: cutout, prompt: "<lustig> full figure with feet, walking straight toward the viewer mid-stride, carrying a brown leather suitcase in one gloved hand, chin up, confident smirk."}
+  k04_cafe_top:   {kind: key, blocks: "CHAR ENV ZELVA", prompt: "Top-down overhead shot looking straight down at <lustig> sitting at a small round café table on the cobblestones, his fedora on the table, reading a wide open newspaper whose columns are only grey squiggly lines (no letters), a coffee cup and saucer, wicker chairs, long morning shadows, warm golden light."}
+  k05_paper_eyes: {kind: key, blocks: "CHAR ZELVA LENS", prompt: "Extreme close-up: the top edge of a newspaper fills the lower half of the frame; printed on it a small ink drawing of the Eiffel Tower and columns of grey squiggly lines with no real letters; just above the paper edge the heavy-lidded eyes and slicked-back hair of <lustig>, one eyebrow raised, scheming. Warm light."}
+  k06_rivets:     {kind: key, blocks: "ENV ZELVA LENS", prompt: "Extreme close-up of a rusty riveted iron girder of the Eiffel Tower filling the frame diagonally: flaking orange rust, peeling brown paint, big round rivets, rust flakes falling; far below, the rooftops of Paris blurred, overcast grey-orange light."}
+  p07_desk:       {kind: plate, blocks: "ENV ZELVA", prompt: "High angle looking down at a dark wooden desk at night: blank sheets of thick official paper with red wax seals, an inkwell and dip pen, a brass desk lamp throwing a warm pool of light; the rest of the room is deep navy and teal darkness. No writing on anything."}
+  c07_hand_stamp: {kind: cutout, prompt: "seen from above, the black-gloved right hand of <lustig> and the cuff of his charcoal pinstripe sleeve gripping a heavy wooden rubber stamp with a brass base, the stamp face pointing down. Only the hand, forearm and stamp, no face."}
+  p08_hotel:      {kind: wide_plate, blocks: "ENV ZELVA", prompt: "A grand 1925 luxury hotel suite in Paris seen wide from a low angle: crystal chandeliers, gold mouldings, red velvet curtains, tall windows with the Eiffel Tower outside at sunset, a long polished table, golden-orange light."}
+  c08_dealers:    {kind: cutout, prompt: "six middle-aged Parisian scrap-metal dealers of 1925 standing close together in a row, full figures with feet: stocky men in brown and grey wool suits, bowler hats and flat caps, big moustaches, one chewing a cigar, all looking up in greedy surprise."}
+  c09_lustig_host: {kind: cutout, prompt: "<lustig> full figure with feet, standing with both arms spread wide in a grand welcoming gesture, fedora on, big charming grin, slightly low angle."}
+  fg_curtain:     {kind: fg, prompt: "the edge of a heavy red velvet curtain with a thick gold tasselled tie-back, hanging vertically, seen very close."}
+
+# ---------------------------------------------------------------- render + sound (kit options + Zelva additions)
+fps: 30
+size: [1080, 1920]
+voice: audio/voice.wav
+audio: audio/mix.wav
+words: words.json
+cut_lead: 0.08
+fade_out: 0.6
+whip_time: 0.18
+end_silence: true
+room_tone: {kind: exterior, level_db: -48}
+sfx_duck_db: 9
+captions: {font: assets/fonts/Anton-Regular.ttf, size: 118, color: "#FFD400", y: 0.76, max_words: 3, mode: build}
+style: {grain: 0.03, vignette: 0.35, warmth: 0.02, contrast: 1.04, on_twos: true}
+ambience:
+  level_db: 6
+  crossfade: 0.35
+  duck_db: 6
+  by_bg:
+    p01_tower: paris_rain
+    p02_street: paris_street
+    k04_cafe_top: paris_street
+    k05_paper_eyes: paris_street
+    k06_rivets: paris_rain
+    p07_desk: desk_night
+    p08_hotel: hotel
+  beds:
+    paris_rain:   [{file: sfx/rain_1.wav, gain_db: -27, highpass: 300}, {noise: brown, band: [40, 400], am_hz: 0.15, am_depth: 0.5, gain_db: -36}]
+    paris_street: [{file: sfx/karlova_0001.wav, gain_db: -27, lowpass: 2800, highpass: 120}, {file: sfx/rain_1.wav, gain_db: -36, highpass: 400}]
+    desk_night:   [{file: sfx/clock_ticking.wav, gain_db: -26}, {hum: 60, gain_db: -46}]
+    hotel:        [{file: sfx/restaurant_ambience.wav, skip: 4, gain_db: -27, lowpass: 2600, highpass: 140}]
+
+shots:
+  # 1 "In 1925,"  ground-level crane up the rusty tower, street lamp sliding past the lens
+  - id: s01
+    word: 0
+    angle: low
+    bg: images/p01_tower.png
+    bg_focus: [0.5, 0.45]
+    wash: {color: "#ff8a3d", amount: 0.12}
+    camera: {path: [[0, {z: 1.04, y: 0.07, r: 1}], [0.7, {z: 1.09, y: 0.02, r: -0.5}], [1.58, {z: 1.15, y: -0.04, r: -2}]]}
+    layers:
+      - {image: images/fg_lamp.png, x: 0.17, y: 1.18, h: 1.35, depth: 1.5, blur: 14, dim: 0.45, idle: []}
+    sfx: [{name: rumble, at: 0.0, gain_db: -22, dur: 1.6}, {name: sting, at: 0.05, gain_db: -20}]
+
+  # 2 "a con man sold the Eiffel Tower."  low angle push-in on Lustig, pose pin: he tips his hat on "Tower"
+  - id: s02
+    word: 3
+    angle: low_mcu
+    bg: images/p02_street.png
+    bg_focus: [0.5, 0.42]
+    bg_blur: 5
+    wash: {color: "#ff8a3d", amount: 0.10}
+    camera: {path: [[0, {z: 1.0, x: -0.02}], [0.7, {z: 1.05, x: 0.0}], [1.4, {z: 1.10, x: 0.02, r: 1}], [2.1, {z: 1.14, x: 0.03, r: 1.5}]]}
+    layers:
+      - {image: images/c02_lustig_smirk.png, x: 0.52, y: 1.03, h: 0.80, depth: 0.7, idle: [breathe, sway],
+         poses: [[1.2, {image: images/c02_lustig_tip.png}]]}
+      - {image: images/fg_lamp.png, x: 0.93, y: 1.25, h: 1.5, depth: 1.6, blur: 20, dim: 0.4, idle: []}
+    sfx: [{name: whoosh, at: 1.15, gain_db: -22}]
+
+  # 3 "Then he came back to sell it again."  whip right; camera dollies backward ahead of him walking
+  - id: s03
+    word: 9
+    angle: dolly
+    transition_in: whip
+    whip_dir: 1
+    bg: images/p02_street.png
+    bg_focus: [0.5, 0.36]
+    bg_zoom: 1.15
+    bg_blur: 2
+    wash: {color: "#ff8a3d", amount: 0.10}
+    camera: {path: [[0, {z: 1.13, x: 0.03}], [0.8, {z: 1.09, x: 0.01}], [1.6, {z: 1.05, x: -0.01}], [2.3, {z: 1.02, x: -0.02}]]}
+    layers:
+      - {image: images/c03_lustig_walk.png, x: 0.5, y: 1.0, h: 0.70, depth: 0.75, idle: [breathe], move: {dx: 0, dy: 0.01, walk: true}}
+    sfx: [{name: footsteps, at: 0.15, gain_db: -20, dur: 2.0}]
+
+  # 4 "Victor Lustig read a tiny newspaper story."  overhead, spiralling crane down onto the café table
+  - id: s04
+    word: 17
+    angle: overhead
+    transition_in: whip
+    whip_dir: -1
+    bg: images/k04_cafe_top.png
+    bg_depth: 0.9
+    camera: {path: [[0, {z: 1.10, r: -4}], [0.7, {z: 1.05, r: -2}], [1.42, {z: 1.0, r: -0.3}]]}
+    sfx: [{name: paper_slap, at: 0.25, gain_db: -14}]
+
+  # 5 "...newspaper story."  insert: push into his eyes over the paper
+  - id: s05
+    word: 22
+    angle: ecu
+    bg: images/k05_paper_eyes.png
+    bg_depth: 0.9
+    bg_focus: [0.5, 0.42]
+    camera: {path: [[0, {z: 1.0, y: 0.03}], [0.7, {z: 1.08, y: 0.0}], [1.46, {z: 1.19, y: -0.03}]]}
+    sfx: [{name: sting, at: 0.5, gain_db: -24}]
+
+  # 6 "The tower was rusting,"  whip right into an extreme close-up of rusty rivets, sliding along the girder
+  - id: s06
+    word: 24
+    angle: ecu_insert
+    transition_in: whip
+    whip_dir: 1
+    bg: images/k06_rivets.png
+    bg_depth: 0.9
+    wash: {color: "#ff8a3d", amount: 0.08}
+    camera: {path: [[0, {z: 1.10, x: -0.04, y: 0.04, r: 2}], [0.7, {z: 1.14, x: 0.0, y: 0.0}], [1.48, {z: 1.20, x: 0.04, y: -0.04, r: -1}]]}
+    shake: {amp: 0.006, decay: 0.5, at: 0.5}
+    sfx: [{name: metal_groan, at: 0.1, gain_db: -16, dur: 1.4}, {name: rivet_pop, at: 0.55, gain_db: -18}]
+
+  # 7 "so Lustig forged government letters."  night desk, navy wash; three stamp hits on the beat (pose pins)
+  - id: s07
+    word: 28
+    angle: high
+    bg: images/p07_desk.png
+    bg_focus: [0.5, 0.55]
+    wash: {color: "#2c5a8c", amount: 0.22}
+    camera: {path: [[0, {z: 1.0, r: -2}], [0.7, {z: 1.04, r: -1}], [1.4, {z: 1.08, r: 0}], [2.32, {z: 1.13, r: 1}]]}
+    shake: [{amp: 0.012, at: 0.56, decay: 0.2}, {amp: 0.012, at: 1.0, decay: 0.2}, {amp: 0.016, at: 1.34, decay: 0.3}]
+    layers:
+      - {image: images/c07_hand_stamp.png, x: 0.56, y: 0.60, h: 0.62, depth: 0.85, idle: [], shadow: false,
+         poses: [[0.56, {y: 0.80, h: 0.55}], [0.78, {y: 0.60, h: 0.62}], [1.0, {y: 0.80, h: 0.55}], [1.2, {y: 0.60, h: 0.62}],
+                 [1.34, {y: 0.80, h: 0.55}], [1.75, {y: 0.62, h: 0.62}]]}
+    sfx: [{name: thud, at: 0.56, gain_db: -12}, {name: thud, at: 1.0, gain_db: -12, seed: 2}, {name: thud, at: 1.34, gain_db: -10, seed: 3}]
+
+  # 8 "He invited six scrap dealers"  whip left; sideways sweep across the greedy dealers
+  - id: s08
+    word: 33
+    angle: wide_sweep
+    transition_in: whip
+    whip_dir: -1
+    bg: images/p08_hotel.png
+    bg_focus: [0.45, 0.5]
+    bg_blur: 3
+    wash: {color: "#ff9a3c", amount: 0.10}
+    camera: {path: [[0, {z: 1.05, x: -0.08}], [0.7, {z: 1.06, x: -0.02}], [1.52, {z: 1.08, x: 0.05}]]}
+    layers:
+      - {image: images/c08_dealers.png, x: 0.5, y: 1.04, h: 0.62, depth: 0.75, idle: [breathe, bob]}
+    sfx: [{name: crowd_murmur, at: 0.0, gain_db: -22, dur: 1.5}]
+
+  # 9 "to a luxury hotel."  low angle on Lustig the host, slowest move of the reel, pulls back past the curtain into the silence
+  - id: s09
+    word: 39
+    angle: low_wide
+    bg: images/p08_hotel.png
+    bg_focus: [0.7, 0.5]
+    bg_blur: 3
+    wash: {color: "#ff9a3c", amount: 0.12}
+    camera: {path: [[0, {z: 1.16, x: 0.02}], [0.8, {z: 1.11, x: 0.0}], [1.6, {z: 1.07, x: -0.015}], [3.0, {z: 1.02, x: -0.03}]]}
+    layers:
+      - {image: images/c09_lustig_host.png, x: 0.5, y: 1.02, h: 0.74, depth: 0.7, idle: [breathe, sway], enter: pop, enter_time: 0.3}
+      - {image: images/fg_curtain.png, x: -0.22, y: 1.12, h: 1.2, depth: 1.5, blur: 16, dim: 0.5, idle: []}
+    sfx: [{name: shop_bell, at: 0.1, gain_db: -22}]
