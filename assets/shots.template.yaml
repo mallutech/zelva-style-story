@@ -1,0 +1,36 @@
+# Zelva-style reel. Read skills/zelva_style_story/references/example_eiffel_shots.yaml (a finished 17 s test) first.
+characters:            # one line per recurring person: age, hair, face, clothes, colours, props (never green-only clothes)
+  hero: "..."
+
+images:                # every picture. sheet_<char> masters are added automatically and drawn first.
+  p01_place:   {kind: plate, blocks: "ENV ZELVA", prompt: "bold angle ... empty set"}
+  c01_hero_a:  {kind: cutout, prompt: "<hero> ... pose"}
+  k02_insert:  {kind: key, blocks: "CHAR ZELVA LENS", prompt: "extreme close-up of <hero>'s eyes ..."}
+  fg_leaves:   {kind: fg, prompt: "huge leaves seen very close"}
+
+fps: 30
+size: [1080, 1920]
+voice: audio/voice.wav
+audio: audio/mix.wav
+words: words.json
+cut_lead: 0.08
+fade_out: 0.6
+whip_time: 0.18
+end_silence: true
+room_tone: {kind: exterior, level_db: -48}
+sfx_duck_db: 9
+captions: {font: assets/fonts/Anton-Regular.ttf, size: 118, color: "#FFD400", y: 0.76, max_words: 3, mode: build}
+style: {grain: 0.03, vignette: 0.35, warmth: 0.02, contrast: 1.04, on_twos: true}
+ambience: {level_db: 6, crossfade: 0.35, duck_db: 6, by_bg: {}, beds: {}}
+
+shots:
+  - id: s01
+    word: 0
+    angle: low
+    bg: images/p01_place.png
+    wash: {color: "#ff8a3d", amount: 0.12}
+    camera: {path: [[0, {z: 1.04, y: 0.05}], [0.7, {z: 1.09, y: 0.02, r: -0.5}], [1.6, {z: 1.15, y: -0.03, r: -1.5}]]}
+    layers:
+      - {image: images/c01_hero_a.png, x: 0.5, y: 1.02, h: 0.75, depth: 0.7, idle: [breathe, sway]}
+      - {image: images/fg_leaves.png, x: 0.12, y: 1.2, h: 1.3, depth: 1.5, blur: 16, dim: 0.45, idle: []}
+    sfx: [{name: whoosh, at: 0.0, gain_db: -20}]

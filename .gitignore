@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+engine/retro-shorts-kit/projects/*
+!engine/retro-shorts-kit/projects/.gitkeep
+engine/retro-shorts-kit/assets/voices/
+*.onnx
+*.onnx.json
+*.mp3
+*.wav
+*.mp4
+.DS_Store
