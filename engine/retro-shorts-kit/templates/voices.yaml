@@ -1,0 +1,7 @@
+# Free local voices (Piper). Downloaded by scripts/setup_check.py:
+#   en_US-ryan-medium (deep male), en_GB-alan-medium (British male), en_US-joe-medium (male), en_US-amy-medium (female)
+# More at https://huggingface.co/rhasspy/piper-voices (put .onnx + .onnx.json in assets/voices/).
+NARRATOR: {voice: en_US-ryan-medium, length_scale: 1.12, noise_scale: 0.5}
+VILLAIN:  {voice: en_GB-alan-medium, length_scale: 1.0}
+_gap: 0.30     # seconds between lines
+_tail: 1.6     # silence after the verdict

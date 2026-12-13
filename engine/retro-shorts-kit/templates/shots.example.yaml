@@ -1,0 +1,154 @@
+# Example shots.yaml (from examples/molasses_1919). Options reference: see README "shots.yaml reference".
+fps: 30
+size: [1080, 1920]
+voice: audio/voice.wav
+audio: audio/mix.wav
+words: words.json
+cut_lead: 0.08
+fade_out: 0.8
+room_tone: {kind: exterior, level_db: -40}
+sfx_duck_db: 7
+captions: {font: assets/fonts/Anton-Regular.ttf, size: 124, color: "#FFD400", y: 0.70, max_words: 3, mode: build,
+           speaker_colors: {JELL: "#FFFFFF"}}
+style: {grain: 0.055, vignette: 0.45, warmth: 0.06, contrast: 1.06, on_twos: true}
+
+assets:   # every image the story needs; `storyboard.py prompts` turns these into Flow batches
+  bg_street:     {kind: plate, prompt: "Boston North End waterfront in winter 1919, a gigantic riveted dark steel storage tank looming over red brick tenements and an elevated railway, cobblestone street"}
+  bg_office:     {kind: plate, prompt: "1919 company office interior, wooden desk with ledgers and an oil lamp, tall window showing a giant steel tank outside"}
+  bg_flood:      {kind: plate, prompt: "the same 1919 Boston street engulfed by a towering 25-foot brown wave of thick molasses crashing between brick buildings, splintered wood, a crushed wagon"}
+  bg_court:      {kind: plate, prompt: "1920s courtroom interior, dark wood panelling, judge's high bench, empty witness stand, tall windows with dusty light"}
+  char_jell:     {kind: character, role: villain, prompt: "a pompous company treasurer in a 1919 three-piece suit and bowler hat, caricatured smug face with a big nose and thin mustache, holding a ledger book, standing"}
+  char_kids:     {kind: character, role: victim, prompt: "two poor 1919 children in wool caps and patched coats holding up tin cups, grinning, standing side by side"}
+  char_worker:   {kind: character, role: witness, prompt: "a worried 1919 dock worker in overalls and a flat cap, caricatured face, pointing upward in alarm, standing"}
+  char_woman_cu: {kind: closeup, role: victim, prompt: "a terrified 1919 working-class woman in a headscarf, caricatured face, mouth open in horror, looking up"}
+
+shots:
+  - id: s01   # cold open
+    word: 0
+    bg: images/bg_street.png
+    bg_focus: [0.62, 0.42]
+    camera: {move: push_in, amount: 0.16}
+    sfx: [{name: impact_hit, at: 0.0, gain_db: -6}, {name: wind, at: 0.0, gain_db: -20, dur: 6}]
+
+  - id: s02
+    word: 2
+    bg: images/bg_flood.png
+    camera: {move: sweep_right, amount: 0.22}
+    shake: {amp: 0.018, decay: 0.6}
+    transition_in: whip
+    sfx: [{name: rumble, at: 0.0, gain_db: -6, dur: 3}, {name: splash, at: 0.3, gain_db: -10}]
+
+  - id: s03   # victim close-up
+    word: 7
+    bg: images/bg_flood.png
+    bg_focus: [0.65, 0.5]
+    bg_zoom: 1.15
+    camera: {move: push_in, amount: 0.10}
+    layers:
+      - {image: keyed/char_woman_cu.png, x: 0.5, y: 1.04, h: 0.88, depth: 0.7, idle: [breathe, tremble]}
+    sfx: [{name: heartbeat, at: 0.0, gain_db: -12, dur: 2.2}]
+
+  - id: s04
+    word: 11
+    bg: images/bg_street.png
+    bg_focus: [0.65, 0.55]
+    camera: {move: tilt_up, amount: 0.10}
+    layers:
+      - {image: keyed/char_worker.png, x: 0.32, y: 1.02, h: 0.52, depth: 0.65, idle: [breathe, shift]}
+    sfx: [{name: metal_groan, at: 0.1, gain_db: -10, dur: 2.0}]
+
+  - id: s05
+    word: 17
+    bg: images/bg_street.png
+    bg_focus: [0.72, 0.3]
+    camera: {move: pull_out, amount: 0.18}
+    sfx: [{name: metal_groan, at: 0.0, gain_db: -12, dur: 2.2, seed: 4}]
+
+  - id: s06   # villain intro
+    word: 22
+    bg: images/bg_office.png
+    camera: {move: push_in, amount: 0.10}
+    layers:
+      - {image: keyed/char_jell.png, x: 0.42, y: 1.03, h: 0.66, depth: 0.6, idle: [breathe, sway], enter: rise}
+    sfx: [{name: whoosh, at: 0.0, gain_db: -14}, {name: clock_tick, at: 0.0, gain_db: -22, dur: 2}]
+
+  - id: s07
+    word: 29
+    bg: images/bg_office.png
+    bg_focus: [0.4, 0.6]
+    camera: {move: pan_right, amount: 0.08}
+    layers:
+      - {image: keyed/char_jell.png, x: 0.55, y: 1.12, h: 0.80, depth: 0.65, idle: [breathe, shift]}
+    sfx: [{name: paper_slap, at: 0.5, gain_db: -8}]
+
+  - id: s08
+    word: 35
+    bg: images/bg_street.png
+    bg_focus: [0.75, 0.38]
+    bg_zoom: 1.25
+    camera: {move: pan_right, amount: 0.08}
+    sfx: [{name: rivet_pop, at: 0.2, gain_db: -10}, {name: splash, at: 0.4, gain_db: -22, dur: 0.8}]
+
+  - id: s09
+    word: 38
+    bg: images/bg_street.png
+    bg_focus: [0.6, 0.62]
+    camera: {move: push_in, amount: 0.10}
+    layers:
+      - {image: keyed/char_kids.png, x: 0.5, y: 1.0, h: 0.50, depth: 0.6, idle: [breathe, bob], enter: pop}
+    sfx: [{name: footsteps, at: 0.0, gain_db: -20, dur: 2}]
+
+  - id: s10   # crowd: slow sideways sweep
+    word: 44
+    bg: images/bg_street.png
+    bg_focus: [0.5, 0.6]
+    camera: {move: sweep_left, amount: 0.22}
+    layers:
+      - {image: keyed/char_worker.png, x: 0.26, y: 1.02, h: 0.46, depth: 0.55, idle: [breathe, shift], flip: true}
+      - {image: keyed/char_kids.png, x: 0.74, y: 1.02, h: 0.38, depth: 0.7, idle: [breathe, sway]}
+    sfx: [{name: crowd_murmur, at: 0.0, gain_db: -14, dur: 2.0}]
+
+  - id: s11
+    word: 46
+    bg: images/bg_office.png
+    bg_focus: [0.55, 0.55]
+    camera: {move: sweep_left, amount: 0.14}
+    layers:
+      - {image: keyed/char_jell.png, x: 0.5, y: 1.04, h: 0.64, depth: 0.6, idle: [breathe, sway]}
+    sfx: [{name: clock_tick, at: 0.0, gain_db: -18, dur: 1.6}]
+
+  - id: s12   # villain's line
+    word: 50
+    bg: images/bg_office.png
+    bg_focus: [0.6, 0.45]
+    bg_zoom: 1.2
+    camera: {move: push_in, amount: 0.12}
+    layers:
+      - {image: keyed/char_jell.png, x: 0.5, y: 1.25, h: 0.84, depth: 0.7, idle: [breathe], speaker: JELL}
+    sfx: [{name: paper_slap, at: 0.9, gain_db: -6}]
+
+  - id: s13   # the burst
+    word: 53
+    bg: images/bg_flood.png
+    camera: {move: pan_left, amount: 0.12}
+    shake: {amp: 0.03, at: 1.1, decay: 0.7}
+    transition_in: flash
+    sfx: [{name: rivet_pop, at: 0.9, gain_db: -6}, {name: rivet_pop, at: 1.05, gain_db: -8, seed: 2},
+          {name: rumble, at: 1.1, gain_db: -4, dur: 2.5}, {name: splash, at: 1.3, gain_db: -6}]
+
+  - id: s14
+    word: 59
+    bg: images/bg_court.png
+    bg_focus: [0.45, 0.55]
+    camera: {move: push_in, amount: 0.08}
+    layers:
+      - {image: keyed/char_jell.png, x: 0.66, y: 1.02, h: 0.56, depth: 0.6, idle: [breathe, sway], flip: true}
+    sfx: [{name: crowd_murmur, at: 0.0, gain_db: -18, dur: 2.0, seed: 3}]
+
+  - id: s15   # verdict, then silence
+    word: 63
+    bg: images/bg_court.png
+    bg_focus: [0.42, 0.42]
+    camera: {move: push_in, amount: 0.10, ease: out}
+    transition_in: dip
+    sfx: [{name: gavel, at: 0.95, gain_db: -4}]

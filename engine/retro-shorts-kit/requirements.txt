@@ -1,0 +1,7 @@
+numpy>=1.26
+pillow>=10
+opencv-python-headless>=4.9
+pyyaml>=6
+scipy>=1.11
+faster-whisper>=1.0     # word timestamps (free, local)
+piper-tts>=1.2          # free local TTS
